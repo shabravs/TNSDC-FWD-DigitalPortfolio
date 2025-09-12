@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shabra Fathima V S - Aspiring Web Developer</title>
+    <meta name="description" content="Portfolio of Shabra Fathima V S, BCA student and aspiring web developer specializing in Python, C++, and modern web technologies.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #8b7355 0%, #a0916c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: #8b7355; /* Fallback color for browsers that don't support background-clip */
+        }
+        
+        /* Ensure gradient text is visible on all browsers */
+        @supports not (-webkit-background-clip: text) {
+            .gradient-text {
+                color: #8b7355;
+                -webkit-text-fill-color: initial;
+            }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 115, 85, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card-hover:hover::before {
+            left: 100%;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(139, 115, 85, 0.2);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .profile-image {
+            background: linear-gradient(135deg, #8b7355 0%, #a0916c 100%);
+            padding: 4px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .skill-badge {
+            background: rgba(139, 115, 85, 0.1);
+            border: 1px solid rgba(139, 115, 85, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .skill-badge:hover {
+            background: rgba(139, 115, 85, 0.2);
+            border-color: rgba(139, 115, 85, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #8b7355;
+            white-space: nowrap;
+            width: 100%;
+            display: inline-block;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #8b7355; }
+        }
+        
+        /* Ensure text is visible even without animation */
+        @media (prefers-reduced-motion: reduce) {
+            .typing-animation {
+                animation: none;
+                border-right: none;
+                width: auto;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .progress-bar {
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #8b7355, #a0916c);
+            transition: width 2s ease;
+            border-radius: 2px;
+        }
+        
+        .skill-progress {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .interactive-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .interactive-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #8b7355;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle-float 4s linear infinite;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch:hover::before,
+        .glitch:hover::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8b7355 0%, #a0916c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glitch:hover::before {
+            animation: glitch-1 0.3s infinite;
+            color: #ff0040;
+            z-index: -1;
+        }
+        
+        .glitch:hover::after {
+            animation: glitch-2 0.3s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+            15%, 49% { transform: translate(-2px, -1px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+            21%, 62% { transform: translate(2px, 1px); }
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-800 smooth-scroll">
+    <!-- Animated Background -->
+    <canvas id="matrix-canvas" class="matrix-bg"></canvas>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-stone-50/95 backdrop-blur-sm z-50 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold gradient-text">Shabra Fathima V S</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-stone-600 hover:text-stone-800 transition-colors">Home</a>
+                    <a href="#about" class="text-stone-600 hover:text-stone-800 transition-colors">About</a>
+                    <a href="#skills" class="text-stone-600 hover:text-stone-800 transition-colors">Skills</a>
+                    <a href="#services" class="text-stone-600 hover:text-stone-800 transition-colors">Services</a>
+                    <a href="#portfolio" class="text-stone-600 hover:text-stone-800 transition-colors">Portfolio</a>
+                    <a href="#contact" class="text-stone-600 hover:text-stone-800 transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-stone-600 hover:text-stone-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-100 border-t border-stone-200">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-stone-600 hover:text-stone-800 transition-colors">Home</a>
+                <a href="#about" class="block py-2 text-stone-600 hover:text-stone-800 transition-colors">About</a>
+                <a href="#skills" class="block py-2 text-stone-600 hover:text-stone-800 transition-colors">Skills</a>
+                <a href="#services" class="block py-2 text-stone-600 hover:text-stone-800 transition-colors">Services</a>
+                <a href="#portfolio" class="block py-2 text-stone-600 hover:text-stone-800 transition-colors">Portfolio</a>
+                <a href="#contact" class="block py-2 text-stone-600 hover:text-stone-800 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                        Hi, I'm <span class="gradient-text glitch" data-text="Shabra Fathima V S">Shabra Fathima V S</span>
+                    </h1>
+                    <h2 class="text-xl md:text-2xl text-stone-600 mb-6 typing-animation">Aspiring Web Developer & BCA Student</h2>
+                    <p class="text-lg text-stone-500 mb-8 leading-relaxed">
+                        Building intuitive, responsive websites — one line of code at a time.
+                    </p>
+                    <p class="text-stone-600 mb-8 leading-relaxed">
+                        I'm a passionate second-year BCA student at TAW College for Women, Tamil Nadu, with a strong foundation in programming and web development. I believe in writing clean, semantic code and creating user experiences that are both beautiful and functional.
+                    </p>
+                    <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" 
+                            class="interactive-button bg-gradient-to-r from-stone-600 to-stone-700 hover:from-stone-700 hover:to-stone-800 text-white px-8 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 floating">
+                        View My Work
+                    </button>
+                </div>
+                <div class="flex justify-center">
+                    <div class="profile-image">
+                        <div class="w-80 h-80 bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 rounded-full flex items-center justify-center shadow-2xl">
+                            <div class="text-9xl font-bold text-white drop-shadow-lg">S</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-stone-200/50 fade-in">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gradient-text">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-stone-700">My Journey</h3>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        I'm currently pursuing my Bachelor of Computer Applications (BCA) at TAW College for Women in Tamil Nadu, India. As a second-year student (2023-2026), I've developed a strong passion for web development and user experience design.
+                    </p>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        My academic journey has been focused on building a solid foundation in programming languages like Python and C++, while also diving deep into web technologies. I'm particularly interested in creating responsive, accessible websites that provide excellent user experiences.
+                    </p>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Beyond academics, I'm known for my disciplined approach to learning, curiosity about new technologies, and commitment to writing clean, well-documented code. I also actively participate in non-technical college events, believing that a well-rounded education extends beyond just programming.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-stone-700">Academic Excellence</h3>
+                    <div class="bg-stone-50 rounded-lg p-6 mb-6 border border-stone-200">
+                        <h4 class="text-lg font-semibold mb-4 text-stone-700">Current Education</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-stone-600">Degree:</span>
+                                <span class="text-stone-800">Bachelor of Computer Applications</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-600">Institution:</span>
+                                <span class="text-stone-800">TAW College for Women</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-600">Location:</span>
+                                <span class="text-stone-800">Tamil Nadu, India</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-600">Duration:</span>
+                                <span class="text-stone-800">2024 - 2027</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-stone-600">Current Year:</span>
+                                <span class="text-stone-800">Second Year</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-stone-50 rounded-lg p-6 border border-stone-200">
+                        <h4 class="text-lg font-semibold mb-4 text-stone-700">Core Focus Areas</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                                Data Structures & Algorithms (C++)
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                                Web Development & Design
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                                Responsive UI/UX Design
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                                Clean Code Practices
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gradient-text">Skills & Expertise</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Programming Languages -->
+                <div class="bg-stone-50 rounded-lg p-6 card-hover border border-stone-200">
+                    <div class="text-2xl mb-4">💻</div>
+                    <h3 class="text-xl font-semibold mb-4 text-stone-700">Programming Languages</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge rounded-lg px-3 py-2" onclick="animateSkill(this, 85)">
+                            <span class="font-medium">Python</span>
+                            <div class="skill-progress">
+                                <div class="progress-bar" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2" onclick="animateSkill(this, 80)">
+                            <span class="font-medium">C++</span>
+                            <div class="skill-progress">
+                                <div class="progress-bar" data-width="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="bg-stone-50 rounded-lg p-6 card-hover border border-stone-200">
+                    <div class="text-2xl mb-4">🌐</div>
+                    <h3 class="text-xl font-semibold mb-4 text-stone-700">Web Technologies</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge rounded-lg px-3 py-2" onclick="animateSkill(this, 90)">
+                            <span class="font-medium">HTML5</span>
+                            <div class="skill-progress">
+                                <div class="progress-bar" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2" onclick="animateSkill(this, 85)">
+                            <span class="font-medium">CSS3</span>
+                            <div class="skill-progress">
+                                <div class="progress-bar" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2" onclick="animateSkill(this, 75)">
+                            <span class="font-medium">JavaScript</span>
+                            <div class="skill-progress">
+                                <div class="progress-bar" data-width="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Concepts -->
+                <div class="bg-stone-50 rounded-lg p-6 card-hover border border-stone-200">
+                    <div class="text-2xl mb-4">🎯</div>
+                    <h3 class="text-xl font-semibold mb-4 text-stone-700">Core Concepts</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Responsive Design</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Semantic HTML</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Form Handling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DSA Knowledge -->
+                <div class="bg-stone-50 rounded-lg p-6 card-hover border border-stone-200">
+                    <div class="text-2xl mb-4">🧮</div>
+                    <h3 class="text-xl font-semibold mb-4 text-stone-700">DSA Knowledge</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Arrays & Linked Lists</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Stacks & Queues</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Algorithm Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="bg-stone-50 rounded-lg p-6 card-hover border border-stone-200">
+                    <div class="text-2xl mb-4">🧠</div>
+                    <h3 class="text-xl font-semibold mb-4 text-stone-700">Soft Skills</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Logical Thinking</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Code Readability</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra-Curricular -->
+                <div class="bg-stone-50 rounded-lg p-6 card-hover border border-stone-200">
+                    <div class="text-2xl mb-4">🎭</div>
+                    <h3 class="text-xl font-semibold mb-4 text-stone-700">Beyond Code</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Event Participation</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Team Leadership</span>
+                        </div>
+                        <div class="skill-badge rounded-lg px-3 py-2">
+                            <span class="font-medium">Creative Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-stone-200/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gradient-text">Services</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Web Development -->
+                <div class="bg-white rounded-lg p-8 card-hover border border-stone-200 shadow-sm">
+                    <div class="text-4xl mb-6">🌐</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-stone-700">Web Design & Development</h3>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Build responsive, interactive, and semantic websites using modern web technologies. Focus on clean code, accessibility, and optimal user experience across all devices.
+                    </p>
+                    <ul class="space-y-2 text-stone-500">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Responsive Design Implementation
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Interactive User Interfaces
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Cross-browser Compatibility
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- UI/UX Design -->
+                <div class="bg-white rounded-lg p-8 card-hover border border-stone-200 shadow-sm">
+                    <div class="text-4xl mb-6">🎨</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-stone-700">UI/UX Design (Academic)</h3>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Craft clean layouts focused on usability and accessibility. Design user interfaces that are both aesthetically pleasing and functionally effective.
+                    </p>
+                    <ul class="space-y-2 text-stone-500">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            User-Centered Design Principles
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Accessibility Standards
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Modern Design Patterns
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Academic Collaborations -->
+                <div class="bg-white rounded-lg p-8 card-hover border border-stone-200 shadow-sm">
+                    <div class="text-4xl mb-6">🤝</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-stone-700">Academic Collaborations</h3>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Collaborate on projects, peer code reviews, and learning sessions. Share knowledge and work together on academic assignments and personal projects.
+                    </p>
+                    <ul class="space-y-2 text-stone-500">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Code Review & Feedback
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Study Group Leadership
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Project Collaboration
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Portfolio & Resume -->
+                <div class="bg-white rounded-lg p-8 card-hover border border-stone-200 shadow-sm">
+                    <div class="text-4xl mb-6">🗂️</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-stone-700">Portfolio & Resume Formatting</h3>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Help peers structure and present their academic journey effectively. Create professional portfolios and resumes that showcase skills and achievements.
+                    </p>
+                    <ul class="space-y-2 text-stone-500">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Professional Presentation
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Content Organization
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-stone-600 rounded-full mr-3"></span>
+                            Visual Design Enhancement
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-stone-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gradient-text">Portfolio</h2>
+            <div class="text-center">
+                <div class="bg-white rounded-2xl p-12 max-w-2xl mx-auto shadow-lg border border-stone-200">
+                    <div class="text-6xl mb-6">🚀</div>
+                    <h3 class="text-2xl font-semibold mb-4 text-stone-600">Projects Coming Soon</h3>
+                    <p class="text-stone-500 mb-6 leading-relaxed">
+                        I'm currently working on exciting projects that showcase my skills in web development and programming. 
+                        Check back soon to see my latest work!
+                    </p>
+                    <div class="bg-stone-100 rounded-xl p-4 mb-6 border border-stone-200">
+                        <p class="text-sm text-stone-600">
+                            <strong class="text-stone-700">Currently in development:</strong><br>
+                            • Interactive web applications<br>
+                            • Responsive portfolio pieces<br>
+                            • Academic project showcases
+                        </p>
+                    </div>
+                    <p class="text-stone-500">
+                        In the meantime, feel free to <a href="#contact" class="text-stone-600 hover:text-stone-800 underline decoration-stone-400 hover:decoration-stone-600 transition-colors">get in touch</a> 
+                        to discuss potential collaborations or learn more about my work.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-stone-200/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gradient-text">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-stone-700">Send Me a Message</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-stone-600 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required
+                                   class="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-stone-500 focus:border-transparent text-stone-800 placeholder-stone-400"
+                                   placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-stone-600 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required
+                                   class="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-stone-500 focus:border-transparent text-stone-800 placeholder-stone-400"
+                                   placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-stone-600 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required
+                                      class="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-stone-500 focus:border-transparent text-stone-800 placeholder-stone-400 resize-none"
+                                      placeholder="Tell me about your project or collaboration idea..."></textarea>
+                        </div>
+                        <button type="submit"
+                                class="interactive-button w-full bg-gradient-to-r from-stone-600 to-stone-700 hover:from-stone-700 hover:to-stone-800 text-white px-8 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                    <div id="form-message" class="mt-4 p-4 rounded-lg hidden"></div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-stone-700">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">📧</div>
+                            <div>
+                                <h4 class="font-semibold text-stone-800 mb-1">Email</h4>
+                                <a href="mailto:shabra160@gmail.com" class="text-stone-600 hover:text-stone-800 transition-colors">
+                                    shabra160@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">📍</div>
+                            <div>
+                                <h4 class="font-semibold text-stone-800 mb-1">Location</h4>
+                                <p class="text-stone-600">Tamil Nadu, India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">🎓</div>
+                            <div>
+                                <h4 class="font-semibold text-stone-800 mb-1">Institution</h4>
+                                <p class="text-stone-600">TAW College for Women</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-2xl">💼</div>
+                            <div>
+                                <h4 class="font-semibold text-stone-800 mb-1">Status</h4>
+                                <p class="text-stone-600">Available for academic collaborations and learning opportunities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+                        <h4 class="font-semibold text-stone-700 mb-3">Let's Connect!</h4>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            I'm always excited to connect with fellow students, developers, and anyone interested in 
+                            web development and programming. Whether you want to collaborate on a project, discuss 
+                            coding concepts, or just chat about technology, feel free to reach out!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-800 border-t border-stone-700 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-stone-300 mb-2">
+                    © 2025 Shabra Fathima V S. Built with passion and clean code.
+                </p>
+                <p class="text-stone-400 text-sm">
+                    Aspiring Web Developer | BCA Student | Tamil Nadu, India
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Matrix background animation
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for(let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(245, 245, 244, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#8b7355';
+            ctx.font = fontSize + 'px monospace';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Skill animation function
+        function animateSkill(element, percentage) {
+            const progressBar = element.querySelector('.progress-bar');
+            progressBar.style.width = percentage + '%';
+            
+            // Add a pulse effect
+            element.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Particle system for interactive effects
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 4000);
+        }
+
+        // Add click particle effects
+        document.addEventListener('click', (e) => {
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createParticle(
+                        e.clientX + (Math.random() - 0.5) * 20,
+                        e.clientY + (Math.random() - 0.5) * 20
+                    );
+                }, i * 50);
+            }
+        });
+
+        // Typing animation restart on scroll
+        let typingAnimationTriggered = false;
+        window.addEventListener('scroll', () => {
+            const typingElement = document.querySelector('.typing-animation');
+            const rect = typingElement.getBoundingClientRect();
+            
+            if (rect.top < window.innerHeight && rect.bottom > 0 && !typingAnimationTriggered) {
+                typingElement.style.animation = 'none';
+                setTimeout(() => {
+                    typingElement.style.animation = 'typing 3s steps(40, end), blink-caret 0.75s step-end infinite';
+                }, 10);
+                typingAnimationTriggered = true;
+            }
+        });
+
+        // Contact form handling with enhanced animation
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Add loading animation to button
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+
+            // Simulate sending delay
+            setTimeout(() => {
+                // Show success message (demo functionality)
+                formMessage.className = 'mt-4 p-4 rounded-lg bg-green-800 border border-green-600 text-green-200 fade-in visible';
+                formMessage.textContent = `Thank you, ${name}! Your message has been received. I'll get back to you soon at ${email}.`;
+                formMessage.classList.remove('hidden');
+
+                // Reset form and button
+                contactForm.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+
+                // Create celebration particles
+                for(let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        createParticle(
+                            submitBtn.offsetLeft + Math.random() * submitBtn.offsetWidth,
+                            submitBtn.offsetTop + Math.random() * submitBtn.offsetHeight
+                        );
+                    }, i * 25);
+                }
+
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-gray-900');
+            } else {
+                nav.classList.remove('bg-gray-900');
+            }
+
+            // Parallax effect for floating elements
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.floating');
+            const speed = 0.5;
+
+            parallax.forEach(element => {
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Auto-animate skills on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.skill-badge').forEach((badge, index) => {
+                    setTimeout(() => {
+                        const progressBar = badge.querySelector('.progress-bar');
+                        if (progressBar) {
+                            const width = progressBar.getAttribute('data-width');
+                            progressBar.style.width = width + '%';
+                        }
+                    }, index * 200);
+                });
+            }, 1000);
+        });
+
+        // Keyboard navigation enhancement
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Add hover sound effect simulation (visual feedback)
+        document.querySelectorAll('.card-hover, .skill-badge, .interactive-button').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                element.style.filter = 'brightness(1.1)';
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                element.style.filter = 'brightness(1)';
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d8d66b81fe6f00',t:'MTc1NzYxMTI0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
